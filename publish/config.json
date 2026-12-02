@@ -18,6 +18,6 @@
   "showRam": true,
   "overlayStats": false,
   "startHidden": false,
-  "runAtLogin": false,
+  "runAtLogin": true,
   "watchConfig": true
 }

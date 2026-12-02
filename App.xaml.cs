@@ -26,7 +26,7 @@ public partial class App : System.Windows.Application
 
         _baseDir = AppContext.BaseDirectory;
         var config = AppConfig.Load(_baseDir);
-        StartupHelper.Apply(config.RunAtLogin, Path.Combine(_baseDir, "HyteY70.exe"));
+        StartupHelper.EnsureRegistered(config.RunAtLogin, Path.Combine(_baseDir, "HyteY70.exe"));
         _watcher = new ConfigWatcher(_baseDir, () => Dispatcher.Invoke(ReloadConfig), config.WatchConfig);
 
         MonitorBounds bounds;
@@ -77,7 +77,7 @@ public partial class App : System.Windows.Application
         try
         {
             var config = AppConfig.Load(_baseDir);
-            StartupHelper.Apply(config.RunAtLogin, Path.Combine(_baseDir, "HyteY70.exe"));
+            StartupHelper.EnsureRegistered(config.RunAtLogin, Path.Combine(_baseDir, "HyteY70.exe"));
             _watcher?.Dispose();
             _watcher = new ConfigWatcher(_baseDir, () => Dispatcher.Invoke(ReloadConfig), config.WatchConfig);
             _window?.ApplyConfig(config);
@@ -93,7 +93,8 @@ public partial class App : System.Windows.Application
     private void ToggleLogin()
     {
         bool next = !StartupHelper.IsEnabled();
-        StartupHelper.Apply(next, Path.Combine(_baseDir, "HyteY70.exe"));
+        StartupHelper.SetEnabled(next, Path.Combine(_baseDir, "HyteY70.exe"));
+        StartupHelper.PersistRunAtLogin(_baseDir, next);
         _tray!.ContextMenuStrip = BuildMenu();
         _tray.ShowBalloonTip(2000, "HYTE Y70", next ? "Se iniciará con Windows." : "Ya no inicia con Windows.", Forms.ToolTipIcon.Info);
     }

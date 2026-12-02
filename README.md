@@ -143,7 +143,7 @@ Temp CPU: HWiNFO → Settings → **Shared Memory Support**.
 | Parámetro | Tipo | Default | Qué hace |
 |-----------|------|---------|----------|
 | `startHidden` | bool | `false` | Si `true`, no muestra la ventana en la Y70 al arrancar (sigue en bandeja). |
-| `runAtLogin` | bool | `false` | Registrar inicio con Windows al cargar la config. También desde la bandeja. |
+| `runAtLogin` | bool | `false` | Inicio con Windows (aparece en Administrador de tareas → Aplicaciones de arranque). También desde la bandeja. |
 | `watchConfig` | bool | `true` | Recarga automática al guardar `config.json`. |
 
 ---
